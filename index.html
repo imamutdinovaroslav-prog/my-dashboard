@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Мой жизненный дашборд</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Личный прогресс</h1>
+  <div id="dashboard">Загрузка данных...</div>
+
+  <script>
+    fetch('data.json')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('dashboard').innerHTML = `
+          <div class="card">
+            <h2>Психология</h2>
+            <p>Стресс: ${data.психология.уровень_стресса}/10</p>
+            <div class="bar"><div class="fill" style="width:${data.психология.уровень_стресса*10}%"></div></div>
+            <p>Настроение: ${data.психология.настроение}/10</p>
+            <div class="bar"><div class="fill good" style="width:${data.психология.настроение*10}%"></div></div>
+            <p>Медитация: ${data.психология.медитация_мин} мин</p>
+          </div>
+          <div class="card">
+            <h2>Спорт</h2>
+            <p>Тренировка: ${data.спорт.тренировка_мин} мин</p>
+            <p>Шаги: ${data.спорт.шаги}</p>
+          </div>
+          <div class="card">
+            <h2>Финансы</h2>
+            <p>Баланс: ${data.финансы.баланс} ₽</p>
+            <p>Сбережения: ${data.финансы.сбережения_процент}%</p>
+            <div class="bar"><div class="fill savings" style="width:${data.финансы.сбережения_процент}%"></div></div>
+          </div>
+          <p class="date">Обновлено: ${data.дата}</p>
+        `;
+      })
+      .catch(() => {
+        document.getElementById('dashboard').innerHTML = 'Ошибка загрузки данных.';
+      });
+  </script>
+</body>
+</html>
